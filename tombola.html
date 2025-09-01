@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<title>Томбола с обратно броене</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+    background: linear-gradient(to right, #f0f8ff, #a0d8ef);
+  }
+  h1 {
+    color: #333;
+    font-size: 2.5em;
+  }
+  #timer {
+    font-size: 3em;
+    margin: 20px 0;
+    color: #ff4500;
+  }
+  #winner {
+    font-size: 2em;
+    color: green;
+    margin-top: 30px;
+  }
+  button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    background-color: #ff4500;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+</style>
+</head>
+<body>
+
+<h1>Томбола с обратно броене</h1>
+<div id="timer">00:00</div>
+<button id="drawBtn" disabled>Изтегли победител</button>
+<div id="winner"></div>
+
+<script>
+// ==== Списък с участници ====
+const participants = [
+  "Иван Иванов", "Мария Петрова", "Георги Георгиев",
+  // тук добавяш останалите имена до 117
+];
+
+// ==== Настройка на таймер (напр. 1 минута = 60 секунди) ====
+let countdownSeconds = 60; // Може да промениш времето
+const timerEl = document.getElementById("timer");
+const drawBtn = document.getElementById("drawBtn");
+const winnerEl = document.getElementById("winner");
+
+// ==== Функция за обратно броене ====
+const interval = setInterval(() => {
+  const minutes = Math.floor(countdownSeconds / 60).toString().padStart(2, '0');
+  const seconds = (countdownSeconds % 60).toString().padStart(2, '0');
+  timerEl.textContent = `${minutes}:${seconds}`;
+  countdownSeconds--;
+
+  if (countdownSeconds < 0) {
+    clearInterval(interval);
+    drawBtn.disabled = false; // Активирай бутона за теглене
+    timerEl.textContent = "Времето изтече!";
+  }
+}, 1000);
+
+// ==== Функция за теглене на победител ====
+drawBtn.addEventListener("click", () => {
+  const winner = participants[Math.floor(Math.random() * participants.length)];
+  winnerEl.textContent = `Победител: ${winner}`;
+  drawBtn.disabled = true;
+});
+</script>
+
+</body>
+</html>
